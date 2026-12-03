@@ -1256,4 +1256,17 @@ upload.addEventListener('change',()=>{const f=upload.files[0];if(!f)return;const
 function savePhoto(){if(saveBtn.disabled)return;canvas.toBlob(blob=>{if(!blob){photoStatus.textContent='Não foi possível salvar sua foto. Tente novamente.';return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`retrato-natal-tio-joao-${format}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);photoStatus.textContent='Seu retrato ficou pronto. Salve para mandar no grupo da família!'},'image/png')}
 shareBtn.addEventListener('click',async()=>{if(shareBtn.disabled)return;const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)return;const file=new File([blob],`retrato-natal-tio-joao-${format}.png`,{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Natal Tio João',text:'Neste Natal, até Tio João entrou na nossa foto!'});return}catch(e){if(e.name==='AbortError')return}}savePhoto();toast('Salve sua foto e compartilhe pelo aplicativo que preferir.')});
 function resetPhoto(){++uploadSequence;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;photo=null;upload.value='';resetPosition();photoStatus.textContent='Escolha uma imagem JPG, PNG ou WebP.'}draw();
-</script></body></html>
+</script><!-- Tracking: filme e receitas (dataLayer para o GTM) -->
+<script>(function(){window.dataLayer=window.dataLayer||[];
+document.addEventListener('click',function(e){
+var el=e.target.closest&&e.target.closest('a,button');if(!el)return;
+if(el.getAttribute('onclick')==='openFilm()'){
+window.dataLayer.push({event:'assistir_filme',botao_texto:el.textContent.trim(),filme_disponivel:!!window.FILME_URL});return}
+var card=el.closest('#recipeList .recipe');if(!card)return;
+var link=card.querySelector('a.btn');
+window.dataLayer.push({event:el===link?'acessar_receita':'compartilhar_receita',
+receita_nome:card.querySelector('h3').textContent.trim(),
+receita_categoria:card.querySelector('.eyebrow').textContent.trim(),
+receita_url:link?link.href:'',botao_texto:el.textContent.trim()});
+},true)})();</script>
+</body></html>
